@@ -106,6 +106,8 @@ Note: The sequence id must be the same in all files and must be exact as input p
 
 - Command : `samtools index data/hiv/bam/Ko48924_K03455_HIVHXB2CG.bam`
 - Command : `samtools mpileup -uf data/hiv/K03455.fasta data/hiv/bam/Ko48924_K03455_HIVHXB2CG.bam | bcftools call -c | vcfutils.pl vcf2fq > Ko48924_K03455_HIVHXB2CG.fastq`
-- Command : `seqtk seq seq -aQ64 Ko48924_K03455_HIVHXB2CG.fastq > Ko48924_K03455_HIVHXB2CG.fasta`
+- Command : `seqtk seq seq -aQ64 Ko48924_K03455_HIVHXB2CG.fastq > consensus/Ko48924_K03455_HIVHXB2CG.fasta`
 
 #### Integrating changes
+
+- Command: `seqpanther nucsubs -r data/hiv/K03455.fasta -c consensus  -t  changes  -o output -i K03455\|HIVHXB2CG`
